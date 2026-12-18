@@ -1,0 +1,62 @@
+const signupForm = document.querySelector("#signupForm")
+signupForm.addEventListener("submit",function(event){
+    event.preventDefault();
+
+    if(validateForm()){
+        console.log("The signupForm validation is done")
+    }
+});
+
+function validateForm(){
+    const name = document.querySelector("#name").value.trim();
+    const email = document.querySelector("#email").value.trim();
+    const password = document.querySelector("#password").value;
+    const confirm_password = document.querySelector("#confirm-password").value;
+
+
+    const namePattern = /^[A-Za-z\s]{2,}$/;
+    const emailPattern =  /^\S+@\S+\.\S+$/;
+    const passwordPattern = /^(?=.*[A-Z])(?=.*[0-9]).{8,}$/;
+
+    if(name == ""){
+        alert("Please enter your name");
+        return false
+    }
+    if(name.length<2){
+        alert("Please enter atleast two characters");
+        return false
+    }
+    if(!namePattern.test(name)){
+        alert("Name must contain only letters and spaces");
+        return false
+    }
+
+    if(!emailPattern.test(email)){
+        alert("Enter a valid email");
+        return false
+    }
+    
+    if(password.length < 8){
+        alert("Mininmum Eight characters must be");
+        return false
+    }
+    if(!passwordPattern.test(password)){
+        alert("Password must atlest contain One uppercase letter and one number")
+        return false
+
+    }
+
+    if(password != confirm_password ){
+        alert("Password must match Confirm Password")
+        return false
+
+    
+    }return true
+
+}
+
+
+
+     
+
+
