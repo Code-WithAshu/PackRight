@@ -1,11 +1,27 @@
 const signupForm = document.querySelector("#signupForm")
-signupForm.addEventListener("submit",function(event){
+signupForm.addEventListener("submit", async function(event){
     event.preventDefault();
 
     if(validateForm()){
+        const userDetails = {
+            "name": document.querySelector("#name").value.trim(),
+            "email": document.querySelector("#email").value.trim(),
+            "password":document.querySelector("#password").value
+        }
+            const response = await fetch("http://127.0.0.1:8000/signup",{
+                method:"POST",
+                headers:{
+                    "Content-Type":"application/json"
+                },
+                body:JSON.stringify(userDetails)
+
+            })   
+        }
+
+
         console.log("The signupForm validation is done")
     }
-});
+);
 
 function validateForm(){
     const name = document.querySelector("#name").value.trim();
@@ -54,9 +70,4 @@ function validateForm(){
     }return true
 
 }
-
-
-
-     
-
 
