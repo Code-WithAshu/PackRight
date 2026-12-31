@@ -15,7 +15,14 @@ signupForm.addEventListener("submit", async function(event){
                 },
                 body:JSON.stringify(userDetails)
 
-            })   
+            })  
+            if (response.ok){
+                const data = await response.json();
+                console.log(data.message);
+            }
+            else{
+                console.log("Error occured during signup")
+            }
         }
 
 
