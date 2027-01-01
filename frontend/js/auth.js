@@ -8,6 +8,7 @@ signupForm.addEventListener("submit", async function(event){
             "email": document.querySelector("#email").value.trim(),
             "password":document.querySelector("#password").value
         }
+        try{
             const response = await fetch("http://127.0.0.1:8000/signup",{
                 method:"POST",
                 headers:{
@@ -23,10 +24,12 @@ signupForm.addEventListener("submit", async function(event){
             else{
                 console.log("Error occured during signup")
             }
+
         }
-
-
-        console.log("The signupForm validation is done")
+        catch(error){
+            console.log("Unable to connect the server")
+        }
+    } 
     }
 );
 
